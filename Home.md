@@ -1,7 +1,7 @@
 # Overview
 Dev Protocol event information can be retrieved using GraphQL.
 
-# Language
-日本語
+# Document
+[[日本語|Dev-Protocol-Data-Viewer(日本語)]]
 
 English(comming soon...)
