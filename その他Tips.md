@@ -13,6 +13,10 @@
 curl -X POST -H "Content-Type: application/json" --data '{ "query": "{ reward_calculation_result { allocate_result alocator_allocation_result_event_id block_number holder_reward lockup metrics staking_reward } }" }' https://api.devprtcl.com/v1/graphql
 ```
 
+# レコード数
+一度に取得できるレコード数は最大100件です。
+100を超えるレコード数を取得したい場合はページネーションを利用するなどして複数回APIを実行してください。
+
 # Apolloコマンドを使ってスキーマ情報を取得する
 [Exporting the Hasura GraphQL schema(Using Apollo CLI)](https://hasura.io/docs/1.0/graphql/manual/schema/export-graphql-schema.html#using-apollo-cli)を参考にして取得してください。
 
