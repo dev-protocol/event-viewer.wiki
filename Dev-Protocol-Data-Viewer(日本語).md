@@ -5,7 +5,13 @@ https://graphql-explorer.now.sh/
 # クエリ
 ## はじめに
 1. テーブル名、カラム名
-利用することができるテーブル名、カラム名は[[テーブル・カラム情報|https://github.com/dev-protocol/event-viewer/wiki/%E3%81%9D%E3%81%AE%E4%BB%96Tips#%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%82%AB%E3%83%A9%E3%83%A0%E6%83%85%E5%A0%B1]]か、画面右上の「Docs」リンクをクリックしてご覧ください。
+クエリに利用できるテーブル、及カラムの名前は[テーブル作成SQL一覧](https://github.com/dev-protocol/event-viewer/tree/master/local_test/db/docker/db/init)のSQLファイルを見てください。
+
+テーブルやカラムの説明もSQLファイルに記述されています。
+
+なお、system.sqlはシステム用のクエリなので、無視してください。
+
+もしくは、画面右上の「Docs」リンクをクリックして見ることも可能です。
 
 2. クエリ
 実行できるクエリはデータを参照できるもののみで、登録、及び更新は不可能です。
@@ -135,3 +141,22 @@ count、avg、min、sumなどの基本的な集計からstddevなどの標準偏
   }
 }
 ```
+
+# その他Tips
+
+## コマンド実行
+クエリを画面だけではなくコマンドで実行することもできます。
+
+例
+```
+curl -X POST -H "Content-Type: application/json" --data '{ "query": "{ reward_calculation_result { allocate_result alocator_allocation_result_event_id block_number holder_reward lockup metrics staking_reward } }" }' https://api.devprtcl.com/v1/graphql
+```
+
+## レコード数
+一度に取得できるレコード数は最大100件です。
+100を超えるレコード数を取得したい場合はページネーションを利用するなどして複数回APIを実行してください。
+
+## Apolloコマンドを使ってスキーマ情報を取得する
+[Exporting the Hasura GraphQL schema(Using Apollo CLI)](https://hasura.io/docs/1.0/graphql/manual/schema/export-graphql-schema.html#using-apollo-cli)を参考にして取得してください。
+
+endpointには『 https://api.devprtcl.com/v1/graphql 』と指定してください。headerを指定する必要はありません。
