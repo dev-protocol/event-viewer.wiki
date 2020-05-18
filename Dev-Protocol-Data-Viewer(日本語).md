@@ -1,12 +1,11 @@
 # 概要
-Dev Protocolのイベントや変数のデータをGraphQLを使って取得することができます。
-
-# コマンド例
-```
-curl -X POST -H "Content-Type: application/json" --data '{ "query": "{ allocator_before_allocation { blocks mint token_value market_value assets total_assets} }" }' https://dev-protocol-event-viewer.azurewebsites.net/events/v1/graphql?code=8pxrHqDXIvcIw9SiFG0ZL/NaW9lznOpf8dAlvkTtyqeY8wXW38ewdg==
-```
+https://graphql-explorer.now.sh/
+にアクセスすると Dev Protocolのイベントや変数のデータをGraphQLを使って取得することができます。
 
 # クエリ
+## はじめに
+利用することができるテーブル名、カラム名は[[テーブル・カラム情報|https://github.com/dev-protocol/event-viewer/wiki/%E3%81%9D%E3%81%AE%E4%BB%96Tips#%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%82%AB%E3%83%A9%E3%83%A0%E6%83%85%E5%A0%B1]]をご覧ください。
+
 ## 基本形
 
 下記のようにテーブル名とそれに紐づくカラム名を指定することができます。
@@ -37,7 +36,3 @@ https://github.com/dev-protocol/event-viewer/tree/master/local_test/db/docker/db
 
 
 
-
-
-# 説明
-利用できるテーブル名やカラム名は[[テーブル・カラム情報|https://github.com/dev-protocol/event-viewer/wiki/%E3%81%9D%E3%81%AE%E4%BB%96Tips#%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%82%AB%E3%83%A9%E3%83%A0%E6%83%85%E5%A0%B1]]をご覧ください。
