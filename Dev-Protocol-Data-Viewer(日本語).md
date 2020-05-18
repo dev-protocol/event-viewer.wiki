@@ -29,6 +29,7 @@ https://graphql-explorer.now.sh/
 
 # 予約語
 
+## 基本
 distinct_on、limit、order_by、where、offsetの予約語を利用することができます。
 基本的な使い方はSQLと同じです。
 order by に指定できる語句は画面上のDocsか[Sort query results](https://hasura.io/docs/1.0/graphql/manual/queries/sorting.html)をご確認ください。
@@ -42,4 +43,52 @@ query {
 }
 ```
 
+## 集計
+テーブル名の最後に「_aggregate」とつけると集計関数を利用することができます。
 
+count、avg、min、sumなどの基本的な集計からstddevなどの標準偏差、var_popなどの母集団分散、varianceなどの分散関数を利用できます。
+
+またnodesセクションを指定すれば、計算に利用した値も一度に取得することができます。
+
+```
+query MyQuery {
+  allocator_allocation_result_aggregate {
+    aggregate {
+      count
+      avg {
+        result
+      }
+      max {
+        result
+      }
+      min {
+        result
+      }
+      stddev {
+        result
+      }
+      stddev_pop {
+        result
+      }
+      stddev_samp {
+        result
+      }
+      sum {
+        result
+      }
+      var_pop {
+        result
+      }
+      var_samp {
+        result
+      }
+      variance {
+        result
+      }
+    }
+    nodes {
+      result
+    }
+  }
+}
+```
