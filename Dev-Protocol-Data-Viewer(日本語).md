@@ -27,5 +27,19 @@ https://graphql-explorer.now.sh/
     }
 ```
 
+# 予約語
+
+distinct_on、limit、order_by、where、offsetの予約語を利用することができます。
+基本的な使い方はSQLと同じです。
+order by に指定できる語句は画面上のDocsか[Sort query results](https://hasura.io/docs/1.0/graphql/manual/queries/sorting.html)をご確認ください。
+　
+```
+query {
+  allocator_allocation_result(distinct_on: market, limit: 10, order_by: {market: asc}, where: {block_number: {_eq: 10}}, offset: 10) {
+    lockup_value
+    market
+  }
+}
+```
 
 
