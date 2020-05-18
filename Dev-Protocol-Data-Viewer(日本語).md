@@ -27,9 +27,16 @@ https://graphql-explorer.now.sh/
     }
 ```
 
-# 予約語
+テーブル名の後に「_by_pk」をつけると主キーによる検索をすることができます。
 
-## 基本
+```
+{
+  allocator_allocation_result_by_pk(event_id: "test-id")
+}
+```
+## 予約語
+
+### 基本
 distinct_on、limit、order_by、where、offsetの予約語を利用することができます。
 基本的な使い方はSQLと同じです。
 order by に指定できる語句は画面上のDocsか[Sort query results](https://hasura.io/docs/1.0/graphql/manual/queries/sorting.html)をご確認ください。
@@ -43,7 +50,7 @@ query {
 }
 ```
 
-## 集計
+### 集計
 テーブル名の最後に「_aggregate」とつけると集計関数を利用することができます。
 
 count、avg、min、sumなどの基本的な集計からstddevなどの標準偏差、var_popなどの母集団分散、varianceなどの分散関数を利用できます。
