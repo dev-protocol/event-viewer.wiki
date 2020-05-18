@@ -36,6 +36,40 @@ https://graphql-explorer.now.sh/
   }
 }
 ```
+
+## 複数データ
+
+複数のテーブルのデータを一度に取得することができます。
+
+```
+query MyQuery {
+  allocator_allocation_result {
+    raw_data
+    result
+  }
+  lockup_lockedup {
+    raw_data
+    token_value
+  }
+}
+```
+
+また、リレーションを利用してデータを取得することができます。
+
+```
+query MyQuery {
+  allocator_allocation_result {
+    property_creation {
+      block_number
+      event_id
+      from_address
+    }
+  }
+}
+```
+
+リレーションに関してはDOCSを参照してください。
+
 ## 予約語
 
 ### 基本
