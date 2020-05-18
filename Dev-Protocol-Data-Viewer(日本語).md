@@ -31,7 +31,9 @@ https://graphql-explorer.now.sh/
 
 ```
 {
-  allocator_allocation_result_by_pk(event_id: "test-id")
+  allocator_allocation_result_by_pk(event_id: "test-id") {
+    result
+  }
 }
 ```
 ## 予約語
@@ -42,7 +44,7 @@ distinct_on、limit、order_by、where、offsetの予約語を利用すること
 order by に指定できる語句は画面上のDocsか[Sort query results](https://hasura.io/docs/1.0/graphql/manual/queries/sorting.html)をご確認ください。
 　
 ```
-query {
+{
   allocator_allocation_result(distinct_on: market, limit: 10, order_by: {market: asc}, where: {block_number: {_eq: 10}}, offset: 10) {
     lockup_value
     market
@@ -58,7 +60,7 @@ count、avg、min、sumなどの基本的な集計からstddevなどの標準偏
 またnodesセクションを指定すれば、計算に利用した値も一度に取得することができます。
 
 ```
-query MyQuery {
+{
   allocator_allocation_result_aggregate {
     aggregate {
       count
