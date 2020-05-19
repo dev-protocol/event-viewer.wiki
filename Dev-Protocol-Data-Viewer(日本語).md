@@ -4,17 +4,13 @@ https://graphql-explorer.now.sh/
 
 # クエリ
 ## はじめに
-1. テーブル名、カラム名
-クエリに利用できるテーブル、及カラムの名前は[テーブル作成SQL一覧](https://github.com/dev-protocol/event-viewer/tree/master/local_test/db/docker/db/init)のSQLファイルを見てください。
 
-テーブルやカラムの説明もSQLファイルに記述されています。
-
-なお、system.sqlはシステム用のクエリなので、無視してください。
+クエリに利用できるテーブル、及カラムの説明は[テーブル作成SQL一覧](https://github.com/dev-protocol/event-viewer/tree/master/local_test/db/docker/db/init)のSQLファイルを見てください。
 
 もしくは、画面右上の「Docs」リンクをクリックして見ることも可能です。
 
 2. クエリ
-実行できるクエリはデータを参照できるもののみで、登録、及び更新は不可能です。
+実行できるクエリはデータ参照のみで、登録、及び更新は不可能です。
 
 ## 基本形
 
