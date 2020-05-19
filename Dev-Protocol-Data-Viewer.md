@@ -4,19 +4,12 @@ to retrieve data for Dev Protocol events and variables using GraphQL.
 
 # query
 ## First things first
-1. table name, column name
-See the SQL file in [Table Creation SQL List](https://github.com/dev-protocol/event-viewer/tree/master/local_test/db/docker/db/init) for the names of the tables and columns that can be used in the query.
-
-Tables and columns are also described in the SQL file.
-
-Note that system.sql is a query for the system, so please ignore it.
+See the SQL file of [Table Creation SQL List](https://github.com/dev-protocol/event-viewer/tree/master/local_test/db/docker/db/init) for a description of the tables and columns available for the query.
 
 Alternatively, you can click on the "Docs" link at the top right of the screen to view it.
 
-Translated with www.DeepL.com/Translator (free version)
-
 2. query
-Only queries that can refer to data can be executed, and cannot be registered or updated.
+You can only execute queries that refer to data, not register or update it.
 
 ## Basic form
 
