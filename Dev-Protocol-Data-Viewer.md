@@ -1,5 +1,5 @@
 # Overview
-https://graphql-explorer.now.sh/
+https://explorer.graphql.devprtcl.com
 to retrieve data for Dev Protocol events and variables using GraphQL.
 
 # query
