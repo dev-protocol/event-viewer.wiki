@@ -1,5 +1,5 @@
 # 概要
-https://graphql-explorer.now.sh/
+https://explorer.graphql.devprtcl.com
 にアクセスすると Dev Protocolのイベントや変数のデータをGraphQLを使って取得することができます。
 
 # クエリ
