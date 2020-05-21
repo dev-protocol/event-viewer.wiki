@@ -11,10 +11,11 @@ Alternatively, you can click on the "Docs" link at the top right of the screen t
 2. query
 You can only execute queries that refer to data, not register or update it.
 
-## Basic form
+## Basic usage
 
 You can specify a table name and the column name associated with it as follows
 In the following case, the allocator_before_allocation table's blocks, mint, token_value, market_value, assets, and total_assets columns are retrieved.
+
 ```
     { 
         allocator_before_allocation { 
@@ -71,7 +72,7 @@ query MyQuery {
 
 See DOCS for information on relationships.
 
-## reserved word
+## Reserved word
 
 ### Basic
 You can use the reserved words distinct_on, limit, order_by, where, and offset.
