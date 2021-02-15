@@ -5,7 +5,7 @@ https://explorer.graphql.devprtcl.com
 # クエリ
 ## はじめに
 
-クエリに利用できるテーブル、及カラムの説明は[テーブル作成SQL一覧](https://github.com/dev-protocol/event-viewer/tree/master/local_test/db/docker/db/init)のSQLファイルを見てください。
+クエリに利用できるテーブル、及カラムの説明は[テーブル作成SQL一覧](https://github.com/dev-protocol/event-saver/tree/main/local_test/db/docker/db/init)のSQLファイルを見てください。
 
 もしくは、画面右上の「Docs」リンクをクリックして見ることも可能です。
 
