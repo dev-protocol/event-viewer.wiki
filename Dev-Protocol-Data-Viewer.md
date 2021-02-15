@@ -4,148 +4,19 @@ to retrieve data for Dev Protocol events and variables using GraphQL.
 
 # query
 ## First things first
-See the SQL file of [Table Creation SQL List](https://github.com/dev-protocol/event-viewer/tree/master/local_test/db/docker/db/init) for a description of the tables and columns available for the query.
+See the SQL file of [Table Creation SQL List](https://github.com/dev-protocol/event-saver/tree/main/local_test/db/docker/db/init) for a description of the tables and columns available for the query.
 
-Alternatively, you can click on the "Docs" link at the top right of the screen to view it.
-
-2. query
 You can only execute queries that refer to data, not register or update it.
 
-## Basic usage
 
-You can specify a table name and the column name associated with it as follows
-In the following case, the allocator_before_allocation table's blocks, mint, token_value, market_value, assets, and total_assets columns are retrieved.
-
-```
-    { 
-        allocator_before_allocation { 
-            blocks 
-            mint 
-            token_value 
-            market_value 
-            assets 
-            total_assets
-        } 
-    }
-```
-
-If you add "_by_pk" after the table name, you can search by primary key.
-
-```
-{
-  allocator_allocation_result_by_pk(event_id: "test-id") {
-    result
-  }
-}
-```
-
-## Multiple data
-
-Data from multiple tables can be retrieved at one time.
-
-```
-query MyQuery {
-  allocator_allocation_result {
-    raw_data
-    result
-  }
-  lockup_lockedup {
-    raw_data
-    token_value
-  }
-}
-```
-
-You can also use relationships to retrieve data.
-
-```
-query MyQuery {
-  allocator_allocation_result {
-    property_creation {
-      block_number
-      event_id
-      from_address
-    }
-  }
-}
-```
-
-See DOCS for information on relationships.
-
-## Reserved word
-
-### Basic
-You can use the reserved words distinct_on, limit, order_by, where, and offset.
-The basic usage is the same as SQL.
-Please check the Docs on the screen or [Sort query results](https://hasura.io/docs/1.0/graphql/manual/queries/sorting.html) for the words that can be specified in `order_by `.
-　
-```
-{
-  allocator_allocation_result(distinct_on: market, limit: 10, order_by: {market: asc}, where: {block_number: {_eq: 10}}, offset: 10) {
-    lockup_value
-    market
-  }
-}
-```
-
-### Aggregation.
-You can use the aggregate function by adding "_aggregate" at the end of the table name.
-
-From basic aggregates such as count, avg, min, and sum, standard deviation such as stdev, population variance such as var_pop, and variance functions such as variance can be used.
-
-You can also specify the nodes section to retrieve the value used in the calculation at once.
-
-```
-{
-  allocator_allocation_result_aggregate {
-    aggregate {
-      count
-      avg {
-        result
-      }
-      max {
-        result
-      }
-      min {
-        result
-      }
-      stddev {
-        result
-      }
-      stddev_pop {
-        result
-      }
-      stddev_samp {
-        result
-      }
-      sum {
-        result
-      }
-      var_pop {
-        result
-      }
-      var_samp {
-        result
-      }
-      variance {
-        result
-      }
-    }
-    nodes {
-      result
-    }
-  }
-}
-```
-
-# Other Tips
+# Tips
 
 ## command execution
 The query can be executed as a command as well as on the screen.
 
 example
 ```
-curl -X POST -H "Content-Type: application/json" --data '{ "query": "{ reward_calculation_result { allocate_result alocator_allocation_result_event_id block_number holder_reward lockup metrics staking_reward }" }' https://api.devprtcl.com/v1/graphql
+curl -X POST -H "Content-Type: application/json" --data '{ "query": "{ Properties { property_meta(limit: 10) { property author} }" }' https://api.devprtcl.com/v1/graphql
 ```
 
 ## Number of records.
